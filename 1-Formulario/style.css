@@ -1,0 +1,56 @@
+html { font-size: 18px;}
+header {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-style: initial;
+    color: forestgreen;
+    position: fixed;
+    font-weight: bold;
+}
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: wheat;
+    position: center;
+}
+main {
+    margin: auto;
+    padding: 20px;
+    max-width: 900px;
+    background-color: azure;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.buttonSubmit {
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.buttonSubmit:hover {
+    background-color: #2eea15;
+}
+.buttonReset {
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.buttonReset:hover {
+    background-color: #dc1515;
+}
+.textArea {
+    width: 97%;
+    height: 100px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+}
+@media (max-width: 1200px) {}
