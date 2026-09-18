@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manolo Web</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Formulario Chuli</h1>
+        <div class="userProfile" tabindex="0">
+            <img class="avatar" src="img/avatar.svg" alt="Foto de perfil">
+            <span class="tooltip">Lupastance</span>
+        </div>
     </header>
     <main>
         <section id="formulario">
@@ -43,5 +47,6 @@
             </form>
         </section>
     </main>
+    <div id="notification" class="notificationBox" role="status" aria-live="polite"></div>
 </body>
 </html>
