@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor Música Web</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="now-playing">
+            <button class="back-button" aria-label="Volver">&#10094;</button>
+            <h1>PLAYING NOW</h1>
+        </header>
+
+        <section class="album">
+            <button class="round-button like-button" aria-label="Me gusta">&#10084;</button>
+            <div class="album-art">
+                <img src="assets/Paquito-el-chocolatero-cover.jpg" alt="Portada de la canción">
+            </div>
+            <button class="round-button settings-button" aria-label="Más opciones">&#8226;&#8226;&#8226;</button>
+        </section>
+
+        <ul class="song-list" id="song-list"></ul>
+
+        <footer class="credits">
+            <p>created by Jorgito 2026 &copy; </p>
+        </footer>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

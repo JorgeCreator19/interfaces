@@ -1,0 +1,269 @@
+html { font-size: 18px;}
+
+/* Header con estilo placa de madera */
+header {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #EEDD99;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 24px;
+    box-sizing: border-box;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #4a2f1a 0%, #3a2413 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    z-index: 10;
+    background-image: 
+        repeating-linear-gradient(40deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 22px);
+}
+header h1{
+    margin: 3px;
+    font-size: 1.3rem;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 -1px 1px rgba(0, 0, 0, 0.6);
+}
+/* Estilo de la página como una mesa de madera */
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 76px;
+    padding-bottom: 56px;
+    background-color: #d5d5d5;
+    background-image: 
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 22px),
+        linear-gradient(180deg, #7a4e2c 10%, #5c3a1e 100%);
+}
+
+/* Estilo de la página de hoja de papel */
+body.paperTheme {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 2px, transparent 2px, transparent 22px),
+        linear-gradient(180deg, #cec6c3 10%, #beb8b4 100%);
+}
+
+/* Estilo del main como un cuero con papel encima */
+main {
+    margin: auto;
+    padding: 34px 34px 26px;
+    max-width: 700px;
+    background-color: #EEDD99;
+    border-radius: 10px;
+    border: 10px solid #8a5a30;
+    outline: 2px dashed rgba(0, 0, 0, 0.25);
+    outline-offset: -18px;
+    box-shadow: 
+        0 14px 26px rgba(0, 0, 0, 0.45),
+        0 2px 0 rgba(255, 255, 255, 0.15) inset;
+    flex-direction: column;
+    display: flex;
+    gap: 12px;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 12%);
+}
+
+h2 {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    text-align: center;
+    font-size: 2.1rem;
+}
+
+hr {
+    width: 100%;
+    margin: 6px 0;
+    border: none;
+    border-top: 2px dashed rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Efecto hundido en el papel en los campos de input */
+input[type="text"],
+input[type="email"],
+select,
+.textArea {
+    padding: 10px 14px;
+    width: 95%;
+    font-size: 16px;
+    background-color: #f4ecd2;
+    border: 2px solid #a9895a;
+    border-radius: 5px;
+    border-top-color: #7a5c34;
+    border-left-color: #7a5c34;
+    box-shadow: 
+        inset 2px 2px 6px rgba(0, 0, 0, 0.35),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+.textArea:focus {
+    border-color: #C9A227;
+    outline: none;
+    box-shadow: 
+        inset 2px 2px 6px rgba(0, 0, 0, 0.35),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.5),
+        0 0 0 3px rgba(201, 162, 39, 0.35);
+}
+
+.textArea {
+    height: 100px;
+    resize: vertical;
+}
+
+label {
+    margin-bottom: 5px;
+    color: #4a2f1a;
+    font-weight: bold;
+    font-family: Montserrat, sans-serif;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Fila de acciones del formulario: Enviar / Reset / Classic Mode */
+.formActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+/* Relieve que se hunde al pulsar en los botones */
+.formActions button {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3a2413;
+    cursor: pointer;
+    padding: 10px 40px;
+    border: 1px solid #5c3a1e;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f6dba3 0%, #EEC290 55%, #d9a466 100%);
+    box-shadow:
+        0 4px 0 #8a5a30,
+        0 5px 8px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+}
+
+.buttonSubmit:hover { background: linear-gradient(180deg, #b6f7a8 0%, #6fdb52 55%, #4bbf35 100%); }
+.buttonReset:hover { background: linear-gradient(180deg, #f7b3a8 0%, #e2685a 55%, #c9483c 100%); }
+.paperThemeButton:hover { 
+    background: linear-gradient(180deg, #e6e1e0 0%, #aea8a7 55%, #8f8887 100%);
+    border: 1px solid #8f8887;
+    box-shadow:
+        0 4px 0 #67625e,
+        0 5px 8px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.buttonSubmit:active,
+.buttonReset:active,
+.paperThemeButton:active {
+    transform: translateY(5px);
+    box-shadow:
+        0 0 0 #8a5a30,
+        0 1px 2px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Avatar del Usuario */
+.userProfile {
+    position: relative;
+    display: inline-block;
+}
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover;
+    background-color: #f5f5f5;
+    border: 2px solid #C9A227;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.userProfile .tooltip {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    top: 54px;
+    right: 0;
+    color: #EEDD99;
+    background-color: #2b1c0f;
+    font-size: 0.85rem;
+    font-weight: normal;
+    padding: 5px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.userProfile:hover .tooltip,
+.userProfile:focus .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Footer con estilo de placa de latón */
+footer{
+    padding: 10px 20px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 0.75rem;
+    text-align: center;
+    background: linear-gradient(180deg, #d8b878 0%, #b8934f 100%);
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    box-sizing: border-box;
+}
+footer p {
+    margin: 0;
+}
+
+/* Resultado del envío al backend (éxito o error) */
+.formDataDisplay:not(:empty) {
+    margin-top: 10px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+.formDataDisplay.ok {
+    background-color: #e2f7da;
+    border: 2px solid #4bbf35;
+    color: #1f5c13;
+}
+.formDataDisplay.error {
+    background-color: #fbe3e1;
+    border: 2px solid #c9483c;
+    color: #7a1f16;
+}
+
+/* Noticación al pulsar un botón */
+.notificationBox {
+    visibility: hidden;
+    opacity: 0;
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #7fe86a 0%, #2eea15 100%);
+    color: #14401a;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #1f8a10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: opacity 0.3s ease;
+    z-index: 20;
+}
+.notificationBox.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (max-width: 1200px) {}

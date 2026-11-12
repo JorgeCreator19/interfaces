@@ -1,0 +1,256 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f2f2f2;
+  color: #333;
+}
+
+header {
+  background-color: #e3350d;
+  color: white;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+#estado {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#buscador {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+input#input-busqueda {
+  padding: 8px;
+  font-size: 1rem;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button#boton-busqueda {
+  padding: 8px 16px;
+  margin-left: 8px;
+  background-color: #e3350d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#boton-busqueda:hover {
+  background-color: #c12b0a;
+}
+
+#boton-busqueda:active {
+  transform: translateY(2px);
+}
+
+#boton-shiny {
+  padding: 8px 16px;
+  margin-left: 8px;
+  background-color: #e4e8d0;
+  background-image: linear-gradient(to bottom, #862efa, #1b54e6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transform: translateY(5px);
+}
+
+#boton-shiny:hover {
+  background-color: #ad31ef;
+}
+
+#boton-shiny:active {
+  transform: translateY(6px);
+}
+
+.lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  background-color: white;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta img {
+  width: 110px;
+  height: 110px;
+}
+
+.tarjeta .numero {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.tarjeta h2 {
+  font-size: 1.15rem;
+  text-transform: capitalize;
+  margin: 4px 0 8px;
+}
+
+.tipos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tipo {
+  background-color: #555;
+  color: white;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+/* Colores por tipo */
+.tipo.grass     { background-color: #78c850; }
+.tipo.poison    { background-color: #a040a0; }
+.tipo.fire      { background-color: #f08030; }
+.tipo.flying    { background-color: #a890f0; }
+.tipo.water     { background-color: #6890f0; }
+.tipo.bug       { background-color: #a8b820; }
+.tipo.normal    { background-color: #a8a878; }
+.tipo.electric  { background-color: #f8d030; }
+.tipo.ground    { background-color: #e0c068; }
+.tipo.fairy     { background-color: #ee99ac; }
+.tipo.fighting  { background-color: #c03028; }
+.tipo.psychic   { background-color: #f85888; }
+.tipo.rock      { background-color: #b8a038; }
+.tipo.ice       { background-color: #98d8d8; }
+.tipo.ghost     { background-color: #705898; }
+.tipo.dragon    { background-color: #7038f8; }
+.tipo.dark      { background-color: #705848; }
+.tipo.steel     { background-color: #b8b8d0; }
+
+.lista .tarjeta:hover {
+  transform: translateY(-5px);
+  transition: transform 0.2s;
+}
+.tarjeta {
+  cursor: pointer;
+}
+
+/* Modal de detalle del Pokémon */
+#modal-pokemon {
+  margin: auto;
+  width: min(520px, 92vw);
+  max-height: 90vh;
+  border: none;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+#modal-pokemon::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#modal-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #888;
+}
+
+#modal-cerrar:hover {
+  color: #e3350d;
+}
+
+#modal-contenido img {
+  width: 160px;
+  height: 160px;
+}
+
+#modal-contenido h2 {
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+#modal-contenido h3 {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+  color: #e3350d;
+}
+
+#modal-contenido .numero {
+  color: #888;
+}
+
+#modal-contenido .habilidades,
+#modal-contenido .evoluciones,
+#modal-contenido .descripcion {
+  text-transform: capitalize;
+}
+
+#modal-contenido .evoluciones .nivel {
+  font-weight: bold;
+  color: #e3350d;
+}
+
+.flecha {
+  color: #e3350d;
+}
+
+.debilidades {
+  flex-wrap: wrap;
+}
+
+.stats {
+  list-style: none;
+  text-align: left;
+}
+
+.stats li {
+  display: flex;
+  color: #1928ff;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.separador {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid #373232;
+}
+
+.total-stats {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: #e3350d;
+}

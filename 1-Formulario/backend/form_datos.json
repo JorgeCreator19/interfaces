@@ -1,0 +1,20 @@
+[
+  {
+    "nombre": "Jorge",
+    "apellidos": "Ferrando Alemañ",
+    "sexo": "hombre",
+    "email": "jorgitoferrando10@gmail.com",
+    "nick": "JorgeCreator19",
+    "comentario": "Paquito el chocolatero",
+    "fecha": "2026-10-16 17:48:03 +0200"
+  },
+  {
+    "nombre": "Marc",
+    "apellidos": "García Albertos",
+    "sexo": "otro",
+    "email": "marc_elboli@gmail.com",
+    "nick": "Marc el boli",
+    "comentario": "Matía dame el putisimo boli yaaaaaaa",
+    "fecha": "2026-10-19 16:11:44 +0200"
+  }
+]

@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #e2e2e2;
+    color: #201f1f;
+}
+
+.container {
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #e2e2e2;
+    border-radius: 32px;
+    box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px white;
+}
+
+.now-playing {
+    position: relative;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.now-playing h1 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.back-button {
+    position: absolute;
+    left: 0;
+    top: 70%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.round-button {
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background-color: #e2e2e2;
+    box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px white;
+    font-size: 18px;    
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.round-button:active {
+    box-shadow: inset 4px 4px 8px #bebebe, inset -4px -4px 8px white;
+}
+
+.album {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+
+.album-art {
+    width: 160px;
+    height: 160px;
+    padding: 8px;
+    border-radius: 50%;
+    box-shadow: 6px 6px 12px #bebebe, -6px -6px 12px white;
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: grayscale(100%);
+}
+
+.song-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.song {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+}
+
+.song.active {
+    background-color: #d4d4d4;
+    box-shadow: 4px 4px 10px #bebebe;
+}
+
+.song-title {
+    margin: 0;
+    font-size: 16px;
+}
+
+.song-artist {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.credits {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* Tamaño de pantalla del movil */
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .album-art {
+        width: 130px;
+        height: 130px;
+    }
+
+    .round-button {
+        width: 50px;
+        height: 50px;
+    }
+}

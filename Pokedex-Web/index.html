@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex Web</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="png" href="assets/favicon-icon.png">
+</head>
+<body>
+  <header>
+    <h1>Pokédex</h1>
+    <p>Pokémon obtenidos de PokeAPI</p>
+
+    <button id="boton-shiny">Mostrar Pokémon Shiny</button>
+  </header>
+
+  <main>
+    <div id="buscador">
+      <input 
+      type="text"
+      id="input-busqueda"
+      placeholder="Buscar Pokémon..."
+      >
+
+      <button id="boton-busqueda">Buscar</button>
+    </div>
+
+    <p id="estado">Cargando Pokémon...</p>
+    <ul id="lista-pokemon" class="lista"></ul>
+  </main>
+
+  <dialog id="modal-pokemon">
+    <button id="modal-cerrar" aria-label="Cerrar">&times;</button>
+    <div id="modal-contenido"></div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
