@@ -9,7 +9,7 @@
 </head>
 <body>
     <header>
-        <h1>Nyanmaru</h1>
+        <h1 title="Página principal">Nyanmaru</h1>
         <p>Catálogo de Anime y Manga</p>
     </header>
     <main>
@@ -32,9 +32,8 @@
         </section>
 
         <!-- Sección de manga -->
-        <!--
         <section id="seccion-manga">
-            <h2>Mangas</h2>
+            <h2>Mangas en emisión</h2>
 
             <div class="buscador">
                 <input
@@ -49,12 +48,18 @@
             <p id="estado-manga" class="estado">Cargando Mangas...</p>
             <ul id="lista-manga" class="lista"></ul>
         </section>
-        -->
     </main>
 
+    <!-- Modal con la información del anime -->
     <dialog id="modal-anime">
-        <button id="modal-cerrar" aria-label="Cerrar" title="Cerrar pestaña">&times;</button>
-        <div id="modal-contenido"></div>
+        <button id="modal-cerrar-anime" class="modal-cerrar" aria-label="Cerrar" title="Cerrar pestaña">&times;</button>
+        <div id="modal-contenido-anime" class="modal-contenido"></div>
+    </dialog>
+
+    <!-- Modal con la información del manga -->
+    <dialog id="modal-manga">
+        <button id="modal-cerrar-manga" class="modal-cerrar" aria-label="Cerrar" title="Cerrar pestaña">&times;</button>
+        <div id="modal-contenido-manga" class="modal-contenido"></div>
     </dialog>
 
     <script src="js/main.js" defer></script>
