@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyanmaru</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon/icon.ico">
+</head>
+<body>
+    <header>
+        <h1>Nyanmaru</h1>
+        <p>Catálogo de Anime y Manga</p>
+    </header>
+    <main>
+        <!-- Sección de anime -->
+        <section id="seccion-anime">
+            <h2>Animes en emisión</h2>
+
+            <div class="buscador">
+                <input
+                type="text"
+                id="input-busqueda-anime"
+                placeholder="Buscar Anime"
+                >
+
+                <button id="boton-busqueda-anime" title="Busca anime">Buscar</button>
+            </div>
+
+            <p id="estado-anime" class="estado">Cargando Animes...</p>
+            <ul id="lista-anime" class="lista"></ul>
+        </section>
+
+        <!-- Sección de manga -->
+        <!--
+        <section id="seccion-manga">
+            <h2>Mangas</h2>
+
+            <div class="buscador">
+                <input
+                type="text"
+                id="input-busqueda-manga"
+                placeholder="Buscar Manga"
+                >
+
+                <button id="boton-busqueda-manga" title="Busca manga">Buscar</button>
+            </div>
+
+            <p id="estado-manga" class="estado">Cargando Mangas...</p>
+            <ul id="lista-manga" class="lista"></ul>
+        </section>
+        -->
+    </main>
+
+    <dialog id="modal-anime">
+        <button id="modal-cerrar" aria-label="Cerrar" title="Cerrar pestaña">&times;</button>
+        <div id="modal-contenido"></div>
+    </dialog>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
