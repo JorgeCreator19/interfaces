@@ -345,12 +345,6 @@ inputBusquedaAnime.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') manejarBusquedaAnime();
 });
 
-inputBusquedaManga.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-        manejarBusquedaManga();
-    }
-});
-
 botonBusquedaManga.addEventListener('click', manejarBusquedaManga);
 inputBusquedaManga.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') manejarBusquedaManga();

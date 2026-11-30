@@ -1,0 +1,9 @@
+// Archivo de ignorados por Git
+*.log
+*.tmp
+*.swp
+*.swo
+*.swn
+
+// Ignorar los archivos de node_modules
+node_modules/**
