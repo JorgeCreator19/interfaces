@@ -1,0 +1,329 @@
+:root {
+    --color-titulo: #3d52f3;
+    --color-hover: #1a2b7a;
+    --color-leido: #232a4d;
+    --manga-header: linear-gradient(90deg, #3d52f3, #1a2b7a);
+}
+
+h1.manga-titulo {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    color: var(--color-titulo);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: color 0.2s ease;
+}
+
+h1.manga-titulo:hover {
+    color: var(--color-hover);
+}
+
+/* Botones comunes de la página */
+.boton-manga {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--color-titulo);
+    color: white;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.boton-manga:hover:not(:disabled) {
+    background-color: var(--color-hover);
+}
+
+.boton-manga:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Datos del manga */
+#manga-contenedor {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+#manga-imagen {
+    flex-shrink: 0;
+    width: 200px;
+}
+
+#manga-imagen-src {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#manga-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#manga-nombre {
+    color: var(--secondary-color);
+}
+
+#manga-sinopsis {
+    line-height: 1.5;
+    max-height: 9em;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+#manga-generos,
+#manga-estado,
+#manga-capitulos {
+    font-size: 0.9rem;
+    color: white;
+}
+
+#boton-empezar {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+}
+
+/* Lector */
+#lector {
+    margin: 2rem auto;
+    max-width: 800px;
+}
+
+/* Barra pegada arriba mientras bajas por el capítulo */
+#barra-lector {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: var(--manga-header);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+#selector-capitulos {
+    flex: 1;
+    min-width: 0; /* deja que el select se encoja en móvil */
+    padding: 8px;
+    background: #25252b;
+    color: white;
+    border: 1px solid #3f3f46;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+#barra-lector .boton-manga {
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+#barra-lector .boton-manga:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Páginas una debajo de otra, sin huecos */
+#visor-manga {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 50vh;
+    background: #111;
+}
+
+#visor-manga img {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-height: 200px; /* reserva hueco mientras carga (lazy) */
+    background: #18181c;
+}
+
+.pagina-rota {
+    width: 100%;
+    padding: 60px 20px;
+    text-align: center;
+    color: #a1a1aa;
+    background: #18181c;
+    border: 1px dashed #3f3f46;
+}
+
+#fin-capitulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+/* Lista de capítulos */
+#capitulos-contenedor {
+    margin: 2rem 0;
+}
+
+#capitulos-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* El título ocupa el espacio sobrante y empuja idioma + orden a la derecha */
+#capitulos-cabecera h3 {
+    flex: 1;
+}
+
+/* Selector de idioma (dos botones pegados) */
+#selector-idioma {
+    display: flex;
+    border: 2px solid var(--color-titulo);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.boton-idioma {
+    padding: 6px 14px;
+    border: none;
+    background-color: transparent;
+    color: var(--texto-claro);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.boton-idioma:hover:not(:disabled) {
+    background-color: rgba(61, 82, 243, 0.3);
+}
+
+.boton-idioma.activo {
+    background-color: var(--color-titulo);
+    color: white;
+}
+
+.boton-idioma:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Opciones del lector: servidor y calidad */
+#opciones-lector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px;
+    margin: 8px 0;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+#opciones-lector label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 200px;
+}
+
+#opciones-lector select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    background: #25252b;
+    color: white;
+    border: 1px solid #3f3f46;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#opciones-lector select:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#lista-capitulos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+#lista-capitulos button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: var(--fondo-tarjeta);
+    color: var(--texto-claro);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#lista-capitulos button:hover {
+    border-color: var(--color-titulo);
+}
+
+.cap-numero {
+    flex-shrink: 0;
+    min-width: 80px;
+    font-weight: 700;
+}
+
+.cap-titulo {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cap-extra {
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: #a1a1aa;
+}
+
+#lista-capitulos button.leido {
+    background-color: var(--color-leido);
+    color: #a8a7a7;
+}
+
+#lista-capitulos button.activo {
+    background-color: var(--color-titulo);
+    color: white;
+}
+
+#lista-capitulos button.activo .cap-extra {
+    color: #e0e0ff;
+}
+
+/* Pantalla para el móvil */
+@media (max-width: 768px) {
+    #manga-contenedor {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #boton-empezar {
+        align-self: center;
+    }
+
+    .cap-extra {
+        display: none;
+    }
+}

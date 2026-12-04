@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyanmaru - Ver Anime</title>
+    <!-- Estilos del reproductor Video.js -->
+    <link rel="stylesheet" href="https://vjs.zencdn.net/8.16.1/video-js.css">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/anime-style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/icon.ico">
+</head>
+<body>
+    <header>
+        <h1 id="logo"><a href="../index.html" title="Página principal">Nyanmaru</a></h1>
+        <p>Catálogo de Anime y Manga</p>
+    </header>
+    <main>
+        <section>
+            <h1 class="anime-titulo">Nyanmaru - Ver Anime</h1>
+        </section>
+
+        <!-- Datos del anime -->
+        <section id="anime-contenedor">
+            <div id="anime-imagen">
+                <img id="anime-imagen-src" src="" alt="">
+            </div>
+            <div id="anime-detalles">
+                <h2 id="anime-nombre">Cargando...</h2>
+                <p id="anime-sinopsis"></p>
+                <p id="anime-generos"></p>
+                <p id="anime-estado"></p>
+                <p id="anime-temporadas"></p>
+                <p id="anime-episodios"></p>
+            </div>
+        </section>
+
+        <!-- Reproductor -->
+        <section id="reproductor-contenedor">
+            <h3 id="episodio-actual">Elige un episodio</h3>
+
+            <video
+                id="reproductor"
+                class="video-js vjs-big-play-centered"
+                controls
+                preload="auto"
+                width="800"
+                height="450"
+            >
+            <p class="vjs-no-js">Para ver este vídeo, por favor habilita JavaScript.</p>
+        </video>
+
+            <div id="controles-episodio">
+                <button id="boton-anterior" disabled>&laquo; Anterior</button>
+                <button id="boton-siguiente" disabled>Siguiente &raquo;</button>
+            </div>
+        </section>
+
+        <!-- Lista de episodios -->
+        <section id="episodios-contenedor">
+            <div id="episodios-cabecera">
+                <h3>Episodios</h3>
+                <select id="selector-rango" hidden aria-label="Rango de episodios"></select>
+            </div>
+            <p id="estado-episodios" class="estado">Cargando episodios...</p>
+            <ol id="lista-episodios"></ol>
+        </section>
+    </main>
+
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.16.1/video.min.js" defer></script>
+    <script src="../js/anime-page.js" defer></script>
+</body>
+</html>

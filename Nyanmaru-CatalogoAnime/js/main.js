@@ -6,6 +6,17 @@ const MANGA_API_URL = `${API_BASE}/meta/anilist-manga`;
 const ANIMES_POR_PAGINA = 50;
 const MANGAS_POR_PAGINA = 50;
 
+// Guardar en localStorage la URL base de la API
+localStorage.setItem('API_BASE', API_BASE);
+
+// Guardar en localStorage la URL base de la API para animes y mangas
+localStorage.setItem('ANIME_API_URL', ANIME_API_URL);
+localStorage.setItem('MANGA_API_URL', MANGA_API_URL);
+
+// Guardar en localStorage la cantidad de animes y mangas que el usuario ha visto en la página
+localStorage.setItem('ANIMES_POR_PAGINA', ANIMES_POR_PAGINA);
+localStorage.setItem('MANGAS_POR_PAGINA', MANGAS_POR_PAGINA);
+
 // Referencias a elementos del DOM
 const listaAnime = document.getElementById('lista-anime');
 const estadoAnime = document.getElementById('estado-anime');
@@ -78,7 +89,7 @@ async function buscarMangas(texto) {
 // Se usa /data y no /info porque /info intenta sacar la lista de episodios
 // de un proveedor de streaming (gogoanime) que ya no funciona
 async function getAnimeInfo(animeID) {
-    return pedirJSON(`${ANIME_API_URL}/data/${animeID}`);
+    return pedirJSON(`${ANIME_API_URL}/info/${animeID}`);
 }
 
 // Información completa de un manga (sinopsis, capítulos, etc.)
@@ -222,7 +233,15 @@ async function abrirModalAnime(animeID) {
         const descripcion = document.createElement('p');
         descripcion.textContent = limpiarHTML(info.description);
 
-        modalContenidoAnime.append(img, h2, datos, generos, descripcion);
+        const buttonVerEpisodios = document.createElement('button');
+        buttonVerEpisodios.textContent = 'Ver episodios';
+        buttonVerEpisodios.className = 'modal-button';
+        buttonVerEpisodios.addEventListener('click', () => {
+            // Abrir la página de episodios desde el html /pages/anime-ver.html
+            window.location.href = `pages/anime-ver.html?id=${animeID}`;
+        });
+
+        modalContenidoAnime.append(img, h2, datos, generos, descripcion, buttonVerEpisodios);
     } catch (error) {
         console.error('Error al obtener la información del anime:', error);
         modalContenidoAnime.textContent = 'No se pudo cargar la información del anime.';
@@ -255,7 +274,15 @@ function pintarInfoManga(info) {
     const descripcion = document.createElement('p');
     descripcion.textContent = limpiarHTML(info.description);
 
-    modalContenidoManga.append(img, h2, datos, generos, descripcion);
+    const buttonVerEpisodios = document.createElement('button');
+        buttonVerEpisodios.textContent = 'Leer manga';
+        buttonVerEpisodios.className = 'modal-button';
+        buttonVerEpisodios.addEventListener('click', () => {
+            // Abrir la página de lectura desde el html /pages/manga-ver.html
+            window.location.href = `pages/manga-ver.html?id=${info.id}`;
+        });
+
+    modalContenidoManga.append(img, h2, datos, generos, descripcion, buttonVerEpisodios);
 }
 
 // Modal con los detalles de un manga.

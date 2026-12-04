@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyanmaru - Leer Manga</title>
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/manga-style.css">
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon/icon.ico">
+</head>
+<body>
+    <header>
+        <h1 id="logo"><a href="../index.html" title="Página principal">Nyanmaru</a></h1>
+        <p>Catálogo de Anime y Manga</p>
+    </header>
+    <main>
+        <section>
+            <h1 class="manga-titulo">Nyanmaru - Leer Manga</h1>
+        </section>
+
+        <!-- Datos del manga -->
+        <section id="manga-contenedor">
+            <div id="manga-imagen">
+                <img id="manga-imagen-src" src="" alt="">
+            </div>
+            <div id="manga-detalles">
+                <h2 id="manga-nombre">Cargando...</h2>
+                <p id="manga-sinopsis"></p>
+                <p id="manga-generos"></p>
+                <p id="manga-estado"></p>
+                <p id="manga-capitulos"></p>
+                <button id="boton-empezar" class="boton-manga" hidden>Empezar a leer</button>
+            </div>
+        </section>
+
+        <!-- Lector: barra de navegación + páginas en cascada -->
+        <section id="lector" hidden>
+            <div id="barra-lector">
+                <button id="boton-cap-anterior" class="boton-manga" title="Capítulo anterior (←)">&laquo;</button>
+                <select id="selector-capitulos" aria-label="Elegir capítulo"></select>
+                <button id="boton-cap-siguiente" class="boton-manga" title="Capítulo siguiente (→)">&raquo;</button>
+                <button id="boton-cerrar-lector" class="boton-manga" title="Volver a la lista de capítulos">&times;</button>
+            </div>
+
+            <!-- Opciones del capítulo: servidor (versión de cada grupo) y calidad -->
+            <div id="opciones-lector">
+                <label>
+                    Servidor
+                    <select id="selector-servidor" aria-label="Elegir servidor"></select>
+                </label>
+                <label>
+                    Calidad
+                    <select id="selector-calidad" aria-label="Elegir calidad">
+                        <option value="data">Original</option>
+                        <option value="data-saver">Ahorro de datos</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="visor-manga" aria-live="polite"></div>
+
+            <!-- Al terminar el capítulo, botones para seguir -->
+            <div id="fin-capitulo">
+                <button id="boton-fin-anterior" class="boton-manga">&laquo; Anterior</button>
+                <button id="boton-fin-siguiente" class="boton-manga">Siguiente capítulo &raquo;</button>
+            </div>
+        </section>
+
+        <!-- Lista de capítulos -->
+        <section id="capitulos-contenedor">
+            <div id="capitulos-cabecera">
+                <h3>Capítulos</h3>
+                <!-- Idioma de los capítulos -->
+                <div id="selector-idioma" role="group" aria-label="Idioma de los capítulos">
+                    <button class="boton-idioma" data-idioma="es">Español</button>
+                    <button class="boton-idioma" data-idioma="en">English</button>
+                </div>
+                <button id="boton-orden" class="boton-manga" title="Cambiar orden" hidden>Orden: 1 -> último</button>
+            </div>
+            <p id="estado-capitulos" class="estado">Buscando capítulos en MangaDex...</p>
+            <ol id="lista-capitulos"></ol>
+        </section>
+    </main>
+
+    <script src="../js/manga-page.js" defer></script>
+</body>
+</html>

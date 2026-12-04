@@ -1,5 +1,5 @@
 {
-  "name": "mi-api-anime",
+  "name": "api-anime-manga",
   "version": "1.0.0",
   "private": true,
   "main": "server.js",
@@ -7,8 +7,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@consumet/extensions": "1.8.8",
-    "cors": "^2.8.5",
-    "express": "^5.1.0"
+    "@consumet/extensions": "^1.8.8",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
   }
 }

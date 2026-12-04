@@ -1,0 +1,201 @@
+:root {
+    --color-titulo: #a733f4;
+    --color-hover: #694a85;
+    --color-visto: #3a2a4d;
+}
+
+h1.anime-titulo {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    color: var(--color-titulo);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: color 0.2s ease;
+}
+
+h1.anime-titulo:hover {
+    color: var(--color-hover);
+}
+
+/* Datos del anime */
+#anime-contenedor {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+#anime-imagen {
+    flex-shrink: 0;
+    width: 200px;
+}
+
+#anime-imagen-src {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#anime-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#anime-nombre {
+    color: var(--secondary-color);
+}
+
+#anime-sinopsis {
+    line-height: 1.5;
+    max-height: 9em;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+#anime-generos,
+#anime-estado,
+#anime-temporadas,
+#anime-episodios {
+    font-size: 0.9rem;
+    color: white;
+}
+
+/* Reproductor */
+#reproductor-contenedor {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: #000;
+    position: relative;
+}
+
+#episodio-actual {
+    margin-bottom: 0.75rem;
+    color: var(--secondary-color);
+}
+
+#reproductor {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Color de la barra de progreso y botones de Video.js */
+.video-js .vjs-play-progress,
+.video-js .vjs-volume-level {
+    background-color: var(--color-titulo);
+}
+
+.video-js .vjs-big-play-button {
+    border-color: var(--color-titulo);
+    background-color: rgba(167, 51, 244, 0.6);
+}
+
+/* Subtítulos más legibles */
+.video-js .vjs-text-track-display .vjs-text-track-cue div {
+    font-family: 'Roboto', sans-serif;
+    background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+#controles-episodio {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+}
+
+#controles-episodio button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary-color);
+    color: var(--texto-claro);
+    cursor: pointer;
+}
+
+#controles-episodio button:hover:not(:disabled) {
+    background-color: var(--border-color-active);
+}
+
+#controles-episodio button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Lista de episodios */
+#episodios-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#selector-rango {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 2px solid var(--border-color);
+    background-color: var(--fondo-tarjeta);
+    color: var(--texto-claro);
+}
+
+#lista-episodios {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+    margin-bottom: 2rem;
+}
+
+#lista-episodios button {
+    width: 100%;
+    padding: 10px 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background-color: var(--fondo-tarjeta);
+    color: var(--texto-claro);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#lista-episodios button:hover {
+    border-color: var(--color-titulo);
+}
+
+#lista-episodios button.visto {
+    background-color: var(--color-visto);
+    color: #a8a7a7;
+}
+
+#lista-episodios button.activo {
+    background-color: var(--color-titulo);
+    color: white;
+}
+
+/* Pantalla para el móvil */
+@media (max-width: 768px) {
+    #anime-contenedor {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #episodios-cabecera {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    #selector-rango {
+        width: 100%;
+    }
+
+    #lista-episodios {
+        grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    }
+
+    #reproductor-contenedor {
+        width: 100%;
+    }
+}
